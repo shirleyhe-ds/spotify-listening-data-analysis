@@ -1,0 +1,83 @@
+---
+title: "Shirley Notebook"
+output: html_document
+date: "2025-10-27"
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+df = read.csv("~/Desktop/Intro to R/Hot 100.csv")
+```
+
+exploring the dataset
+```{r}
+summary(df)
+```
+
+converting data types
+```{r}
+df$song = as.factor(df$song)
+df$performer = as.factor(df$performer)
+```
+
+Handling dates
+```{r}
+df$chart_date = as.Date(df$chart_date)
+df$chart_debut = as.Data(df$chart_debut)
+```
+
+Missing values
+```{r}
+colSums(is.na(df))
+```
+
+data wrangling
+```{r}
+filter(df, chart_position < 10)
+```
+```{r}
+select(df, song, performer)
+```
+```{r}
+arrange(df, peak_position)
+```
+```{r}
+arrange(df, peak_position, desc(worst_position))
+```
+
+```{r}
+song_group = group_by(df, song)
+```
+```{r}
+summarize(song_group, chart_mean = mean(chart_position))
+```
+```{r}
+grouped_artist = group_by(df, df$performer)
+Young_And_Restless = filter(grouped_artist,performer == "Young And Restless")
+YAR_mean_chart = summarize(Young_And_Restless, mean_chart = mean(peak_position))
+YAR_mean_chart
+```
+```{r}
+grouped_song = group_by(df, df$song)
+heart_song = filter(grouped_song,song == "(All of a Sudden) My Heart Sings")
+heart_mean_chart = summarize(heart_song, mean_chart = mean(peak_position))
+heart_mean_chart
+```
+```{r}
+a_grande = filter(df, performer == 'Ariana Grande')
+a_grouped = group_by(a_grande, chart_position)
+a_plt = summarize(a_grouped, songs_unique = n_distinct(song))
+```
+```{r}
+a_plot = ggplot(a_plt, aes(x = songs_unique, y = chart_position)) + geom_col(fill = 'pink')
+  labs(
+    title = "Ariana Grande: Position of Unique Chart Song Over Time",
+    x = "Number of Ariana Grande Songs on the Charts",
+    y = "Chart Position"
+  )
+a_plot
+```
+
+
